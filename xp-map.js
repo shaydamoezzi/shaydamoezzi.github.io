@@ -2,7 +2,7 @@
 (() => {
   // Experience as one continuous line drawing, earliest to most recent, with a point for each chapter.
   const entries = [
-    { id: 'northeastern', name: 'Northeastern University', short: 'Northeastern', role: 'Computer Engineering PhD candidate · Augmented Cognition Lab', when: '2024–present', tc: '2024 · NOW', note: 'Advised by Prof. Sarah Ostadabbas. PhD candidacy achieved October 2025.', link: ['Augmented Cognition Lab ↗', 'https://ostadabbas.sites.northeastern.edu/'], c: '#46684f' },
+    { id: 'northeastern', name: 'Northeastern University', short: 'Northeastern', role: 'Computer Engineering PhD candidate · Augmented Cognition Lab', when: '2024–present', tc: '2024 · NOW', note: 'Advised by Prof. Sarah Ostadabbas. PhD candidacy achieved October 2025.', link: ['Augmented Cognition Lab ↗︎', 'https://ostadabbas.sites.northeastern.edu/'], c: '#46684f' },
     { id: 'amazon', name: 'Amazon Prime Video', short: 'Amazon Prime Video', role: 'Applied Scientist Intern', when: 'Jun–Nov 2026', tc: '2026 · JUN–NOV', note: 'Text-to-video evaluation, VLMs as judges, and grounded verification of state changes.', c: '#b4543b' },
     { id: 'eth', name: 'ETH Zürich AI Institute', short: 'ETH Zürich', role: 'Research Fellow', when: 'Summer 2023', tc: '2023 · SUMMER', c: '#c7a449', ink: '#2e2616' },
     { id: 'imperial', name: 'Imperial College London', short: 'Imperial College London', role: 'Exchange Student', when: 'Winter 2023', tc: '2023 · WINTER', c: '#8b78a8' },
@@ -31,7 +31,7 @@
     const canvas = el('div', 'ln-canvas');
     const detail = el('div', 'xp-detail'); detail.setAttribute('aria-live', 'polite');
     const pager = el('div', 'xp-pager');
-    const prev = el('button', null, '← Earlier'); prev.type = 'button'; const next = el('button', null, 'Later →'); next.type = 'button';
+    const prev = el('button', null, '←︎ Earlier'); prev.type = 'button'; const next = el('button', null, 'Later →︎'); next.type = 'button';
     pager.append(prev, next);
     map.append(head, canvas, detail, pager); host.append(map);
     let index = 0, nodes = [], lastW = 0, opened = false;

@@ -11,15 +11,15 @@
   let currentRoom = '';
   const secrets = {
     red: {
-      symbol: '✳', title: 'A room can be a color.',
+      symbol: '✱︎', title: 'A room can be a color.',
       text: 'You found the star. It changes the entrance wall to a warm terracotta; tap it again to return to cream. My Matisse notes keep circling this idea: color can organize a whole space, even when perspective feels almost flat.',
-      link: '#art-room', label: 'Spend a little time in the color room ↗',
-      found: '✳ The star: a second color for the entrance.'
+      link: '#art-room', label: 'Spend a little time in the color room ↗︎',
+      found: '✱︎ The star: a second color for the entrance.'
     },
     tea: {
       symbol: '⌁', title: 'A small pause for tea.',
       text: 'Before research papers, sometimes there is a teapot. I wrote about Christopher Dresser’s designs and the meeting of form, function, and everyday life. I also spent summers making coffee at Better Buzz in Encinitas. Objects—and the conversations around them—have a way of staying with me.',
-      link: '#writing', label: 'Read the teapot essay ↗',
+      link: '#writing', label: 'Read the teapot essay ↗︎',
       found: '⌁ The teapot: design, coffee, and conversation.'
     }
   };
@@ -44,7 +44,7 @@
       if (link.dataset.roomLink === currentRoom) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
       const stamp = link.querySelector('.room-stamp');
-      stamp.textContent = seen ? '✳' : '○';
+      stamp.textContent = seen ? '✱︎' : '○';
       stamp.setAttribute('aria-label', seen ? 'Visited' : 'Not visited');
     });
     all('[data-discovery]').forEach(item => {

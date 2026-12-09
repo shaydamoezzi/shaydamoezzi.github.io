@@ -36,7 +36,8 @@
   function resize() {
     const rect = viewport.getBoundingClientRect();
     size = { width: rect.width || window.innerWidth, height: rect.height || window.innerHeight };
-    camera = math.bounds(camera,size,worldSize); requestDraw();
+    camera = math.bounds(camera,size,worldSize);
+    if (touchy() && active && !document.body.classList.contains('museum-moved') && !flight) center(); else requestDraw();
   }
   function anyDialog() { return Boolean(document.querySelector('dialog[open]')); }
   let paint = function () {
@@ -73,7 +74,7 @@
   function requestDraw() { if (active && !raf && !document.hidden) raf = requestAnimationFrame(tick); }
   function stopDrift() { velocity = { x:0,y:0 }; fling = { x:0,y:0 }; previous = 0; if (flight) { cancelAnimationFrame(flight); flight = 0; } }
   function center() {
-    stopDrift(); const z = touchy() ? Math.min(.8,size.width*.84/420) : Math.min(.86,(size.width-80)/1240,(size.height-110)/1060);
+    stopDrift(); const z = touchy() ? Math.min(.62,size.width*.66/420) : Math.min(.86,(size.width-80)/1240,(size.height-110)/1060);
     const intro = $('spatial-intro'), cx = intro && intro.offsetWidth ? intro.offsetLeft + intro.offsetWidth / 2 : 1180;
     const cy = intro && intro.offsetHeight ? intro.offsetTop + intro.offsetHeight / 2 : 760;
     camera = { x: cx, y: cy, zoom: z }; requestDraw();
@@ -166,6 +167,7 @@
   viewport.addEventListener('pointerdown',event => {
     if (event.button !== 0) return;
     if (event.pointerType !== 'mouse') {
+      if (useTouchEvents && event.pointerType === 'touch') return;
       if (event.target.closest('input,textarea,select')) return;
       stopDrift(); touch = {id:event.pointerId,x:event.clientX,y:event.clientY,sx:event.clientX,sy:event.clientY,started:false,s:[]}; return;
     }
@@ -174,6 +176,7 @@
     viewport.setPointerCapture(event.pointerId); viewport.classList.add('is-dragging'); viewport.focus({preventScroll:true});
   });
   viewport.addEventListener('pointermove',event => {
+    if (useTouchEvents && event.pointerType === 'touch') return;
     if (touch && touch.id === event.pointerId) {
       if (!touch.started && Math.hypot(event.clientX-touch.sx,event.clientY-touch.sy) > 8) { touch.started = true; try { viewport.setPointerCapture(event.pointerId); } catch {} viewport.classList.add('is-dragging'); document.body.classList.add('museum-moved'); }
       if (touch.started) {
@@ -205,6 +208,35 @@
       return;
     }
     drag=null;viewport.classList.remove('is-dragging');stopDrift();
+  }
+  // Touch events: the reliable way to pan on iPhone. preventDefault stops the page itself from scrolling or bouncing.
+  const useTouchEvents = 'ontouchstart' in window;
+  if (useTouchEvents) {
+    const find = (list,id) => { for (const t of list) if (t.identifier === id) return t; return null; };
+    viewport.addEventListener('touchstart',event => {
+      if (event.touches.length > 1 || touch) return;
+      const t = event.changedTouches[0];
+      if (event.target.closest && event.target.closest('input,textarea,select')) return;
+      stopDrift(); touch = {id:t.identifier,x:t.clientX,y:t.clientY,sx:t.clientX,sy:t.clientY,started:false,s:[]};
+    },{passive:true});
+    viewport.addEventListener('touchmove',event => {
+      if (!touch) return;
+      const t = find(event.changedTouches,touch.id); if (!t) return;
+      if (!touch.started && Math.hypot(t.clientX-touch.sx,t.clientY-touch.sy) > 8) { touch.started = true; viewport.classList.add('is-dragging'); document.body.classList.add('museum-moved'); }
+      if (touch.started) {
+        if (event.cancelable) event.preventDefault();
+        camera = math.pan(camera,touch.x-t.clientX,touch.y-t.clientY,size,worldSize);
+        touch.s.push([event.timeStamp,t.clientX,t.clientY]); if (touch.s.length > 6) touch.s.shift();
+        touch.x = t.clientX; touch.y = t.clientY; requestDraw();
+      }
+    },{passive:false});
+    const finish = event => {
+      if (!touch) return;
+      const t = find(event.changedTouches,touch.id); if (!t) return;
+      endDrag({type:event.type === 'touchend' ? 'pointerup' : 'pointercancel',pointerId:touch.id,timeStamp:event.timeStamp});
+    };
+    viewport.addEventListener('touchend',finish,{passive:true});
+    viewport.addEventListener('touchcancel',finish,{passive:true});
   }
   viewport.addEventListener('click',event => { if (swallow && event.timeStamp < swallow) { event.stopPropagation(); event.preventDefault(); } },true);
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>viewport.addEventListener(type,endDrag));
@@ -239,7 +271,7 @@
   panel.addEventListener('close',()=>{if(panelState){const opener=restoreContent();writeHash('home','replace');opener?.focus({preventScroll:true});}document.dispatchEvent(new Event('gallery-dialog-change'));requestDraw();});
   $('spatial-minimap').addEventListener('click',event=>{if(event.detail===0){stopDrift();camera=math.bounds({x:1250,y:950,zoom:.45},size,worldSize);requestDraw();return;}const r=event.currentTarget.getBoundingClientRect();stopDrift();camera=math.bounds({...camera,x:(event.clientX-r.left)/r.width*worldSize.width,y:(event.clientY-r.top)/r.height*worldSize.height},size,worldSize);requestDraw();});
   reduced.addEventListener('change',event=>{if(event.matches)setCursorPan(false);});
-  window.addEventListener('resize',resize);window.addEventListener('blur',stopDrift);
+  window.addEventListener('resize',resize);if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);window.addEventListener('blur',stopDrift);
   document.addEventListener('visibilitychange',()=>{stopDrift();if(!document.hidden)requestDraw();});
   document.addEventListener('gallery-dialog-change',()=>{stopDrift();requestDraw();});
 
@@ -305,7 +337,7 @@
     planWindow.setAttribute('width', String(w / 10)); planWindow.setAttribute('height', String(h / 10));
   }
   const arrowBox = document.createElement('div'); arrowBox.setAttribute('id', 'spatial-arrows'); arrowBox.setAttribute('role', 'group'); arrowBox.setAttribute('aria-label', 'Go to a nearby place');
-  const dirs = { up: ['↑',0,-1], down: ['↓',0,1], left: ['←',-1,0], right: ['→',1,0] };
+  const dirs = { up: ['↑︎',0,-1], down: ['↓︎',0,1], left: ['←︎',-1,0], right: ['→︎',1,0] };
   const arrows = {};
   Object.entries(dirs).forEach(([name, [glyph]]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'spatial-arrow arrow-' + name; b.hidden = true;

@@ -112,7 +112,7 @@ body:not(.spatial-mode) .research-section{display:none!important}
 body.museum-touch .spatial-intro{--w:350px!important;padding:20px!important}
 body.museum-touch .spatial-identity img{width:68px!important;height:82px!important}
 .simple-intro .spatial-identity img,.simple-intro img{max-width:none}
-body.museum-touch .spatial-career{--x:915px!important;--w:330px!important;--y:1085px!important;padding:10px 6px 4px!important}
+body.museum-touch .spatial-career{--x:915px!important;--w:330px!important;--y:1165px!important;padding:10px 6px 4px!important}
 body.museum-touch .spatial-career .career-timeline{display:none}
 .spatial-quote{margin:0;padding:22px 24px;background:#f6efdf;border:1px solid #cbbfa550;border-left:4px solid var(--gold,#c7a449);box-shadow:2px 4px 14px #5d49300b}
 .spatial-quote blockquote{margin:0;font:italic 400 17px/1.6 "Times New Roman",Times,serif;color:#3a3d32}
@@ -141,3 +141,20 @@ body.museum-touch .spatial-career .ln-name{font-size:17px}body.museum-touch .spa
 .spatial-career .ln-name{font-size:15px!important}
 .spatial-career .ln-year{font-size:11px!important}
 #museum-viewport,#museum-viewport.is-dragging,#museum-viewport.is-dragging *{cursor:default}
+/* phone: only Ideas and Papers arrows, no emoji glyphs, page never scrolls under your finger */
+body{font-variant-emoji:text}
+body.museum-touch .arrow-down,body.museum-touch .arrow-left{display:none!important}
+body.spatial-mode{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-action:none}
+#museum-world{-webkit-user-select:none;-webkit-touch-callout:none}
+/* Simple view Research tab */
+.home-research{max-width:760px;margin:0 auto;padding:6px 4px 30px}
+.home-research h3{font:400 22px var(--display);margin:22px 0 8px;color:var(--terra)}
+.home-research ul{list-style:none;margin:0;padding:0;border-top:1px solid #cbbfa5}
+.home-research li{border-bottom:1px solid #e0d6bf}
+.home-research li a{display:grid;gap:3px;padding:13px 4px;text-decoration:none;color:#2f372f}
+.home-research li a:hover{background:#f3ecdc}
+.home-research strong{font:500 17px var(--sans)}
+.home-research .hr-title{font:14px/1.45 var(--sans);color:#4d5144}
+.home-research small{font:12px var(--sans);color:#7a6e58}
+.home-research .hr-all{display:inline-block;margin-top:18px;font:13px var(--sans);color:var(--terra)}
+.home-tabs{flex-wrap:wrap}
