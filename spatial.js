@@ -115,7 +115,7 @@
     if (id === 'home' || id === 'observatory') {
       closePanel(historyMode);
       if (historyMode === 'push') center();
-      document.title = 'Shayda Moezzi · Personal Museum';
+      document.title = 'Shayda Moezzi';
       return;
     }
     const target = $(id);
@@ -146,7 +146,7 @@
     if(active)return;
     active = true; museum.hidden = false; $('return-to-museum').hidden = true;
     document.body.classList.add('spatial-mode');
-    document.title='Shayda Moezzi · Personal Museum';
+    document.title='Shayda Moezzi';
     findPlaces(); buildPlan(); resize(); center(); setCursorPan(cursorPan); maybeCoach();
     if (location.hash && !['#home','#observatory','#main-content','#museum-viewport'].includes(location.hash)) navigate(location.hash.slice(1),{historyMode:'none',focus:false});
     document.dispatchEvent(new Event('gallery-dialog-change'));
