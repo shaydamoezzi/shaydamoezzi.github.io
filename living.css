@@ -1,0 +1,371 @@
+:root{--ink:#292d28;--muted:#51584b;--placard:rgba(248,243,232,.94);--wall-x:0px;--wall-y:0px;--hall-scroll:0px}
+body,body.spatial-mode{background:#eee9df;color:var(--ink)}
+#living-wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#eee9df url('src/art/painted-wall-desktop.webp') center/cover}
+#living-wall canvas{display:block;width:100%;height:100%;opacity:.75}
+.wall-cutout{position:absolute;opacity:.22;animation:wall-drift 110s ease-in-out infinite alternate;will-change:transform}
+.wall-blue{width:32vw;height:51vh;left:-9%;top:12%;background:#3c5487;border-radius:80% 20% 70% 30%;transform:rotate(-20deg)}
+.wall-coral{width:24vw;height:32vh;right:5%;bottom:12%;background:#c77d67;border-radius:20% 75% 20% 70%;animation-duration:140s;animation-delay:-70s}
+.wall-gold{width:24vw;height:25vw;left:45%;top:-12%;border:6vw solid #d9c78e;border-radius:50%;animation-duration:90s;animation-delay:-30s}
+@keyframes wall-drift{from{transform:translate(calc(var(--wall-x)*.15),calc(var(--wall-y)*.15 + var(--hall-scroll))) rotate(-12deg)}to{transform:translate(calc(35px + var(--wall-x)*.25),calc(30px + var(--wall-y)*.25 + var(--hall-scroll))) rotate(12deg)}}
+.motion-paused .wall-cutout{animation-play-state:paused}.motion-paused #living-wall{--wall-x:0px;--wall-y:0px;--hall-scroll:0px}
+#spatial-museum{background:transparent;isolation:auto}#museum-world::before{display:none}
+body.spatial-mode>.skip-link{display:block!important}.museum-skip{position:absolute;left:12px;top:-100px;background:var(--placard);padding:12px}.museum-skip:focus{top:6px;z-index:12}
+.spatial-toolbar{align-items:center;padding:12px 24px;background:var(--placard);border-bottom:1px solid #b9ac9440;gap:18px}
+.spatial-toolbar>div{align-items:center;gap:20px}.spatial-toolbar button,.spatial-toolbar summary,.spatial-wordmark{min-height:44px;display:inline-flex;align-items:center;color:#454a3d}.spatial-wordmark{font-size:12px}
+#hall-location,#hall-dots,.hall-title{display:none}.hall-room{display:contents}
+.spatial-intro,.research-placard,.spatial-career,.spatial-paper .paper-card-label,.spatial-collection-label{background:var(--placard);padding:18px;border:1px solid #cbbfa550;box-shadow:2px 4px 14px #5d49300b}
+.spatial-intro{padding:24px}.spatial-intro h1{font-size:30px}.spatial-intro>p{font-size:16px;color:#333b30;line-height:1.7}.spatial-intro .spatial-affiliation{font-size:14px;color:#4d5144}.spatial-contact{flex-wrap:wrap;gap:4px 20px;font-size:13px;color:#4a4f40}.spatial-contact a{min-height:44px;display:flex;align-items:center}.spatial-research-links{flex-wrap:wrap}.spatial-research-links a{min-height:44px;display:inline-flex;align-items:center;color:#454c3e}
+.spatial-intro{--x:940px!important;--y:590px!important;--w:480px!important}.note-news{--x:1460px!important;--y:630px!important;--w:260px!important;background:rgba(237,214,187,.96);color:#4a382c}.note-news strong{font-size:19px}.note-news small,.note-news>span{font-size:12px;color:#594733}
+.spatial-career{--y:1090px!important}.papers-placard{--x:1510px!important;--y:370px!important;--w:260px!important}.research-placard h2{font-size:20px}
+.idea-frame{background:var(--placard);border:7px ridge #9a805b;padding:24px 20px;min-height:178px;box-shadow:4px 7px 13px #43351d20;text-align:left;color:#333d32;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.idea-frame>span,.idea-frame>small{font:11px/1.5 ui-monospace,monospace;color:#62614a}.idea-frame>strong{font:500 18px/1.4 var(--sans)}.idea-frame:nth-of-type(2n){border-color:#7f8972}.idea-frame:nth-of-type(3n){border-color:#b08b70}
+.paper-plate{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:145px;background:#e9dfc7;color:#364f45;padding:22px 12px;gap:9px}.paper-plate>span{font:13px/1.5 ui-monospace,monospace;text-align:center}.paper-plate>b{font:400 42px/1.2 var(--sans);letter-spacing:-2px}.spatial-paper:nth-of-type(2n) .paper-plate{background:#d8decf}.spatial-paper:nth-of-type(3n) .paper-plate{background:#e7d7cd}.spatial-paper .paper-card-label{margin-top:12px}.spatial-paper .paper-card-label strong{font-size:15px;color:#30372d}.spatial-paper .paper-card-label>span{font-size:12px;color:#565a49}
+.career-timeline ol{align-items:start}.career-timeline a{color:#383f32}.career-timeline strong,.career-timeline .career-date,.career-timeline span{color:#454d3d}.timeline-lab{font-size:10px!important;line-height:1.5;display:block;margin-top:8px}
+#paper-dialog,.museum-dialog,#exhibit-dialog,#spatial-panel{background:rgba(248,243,232,.96);color:#31372d}#paper-dialog,.museum-dialog,#exhibit-dialog{max-width:700px}#exhibit-dialog{padding:30px;width:calc(100% - 32px)}#exhibit-dialog h2{font:500 26px/1.4 var(--sans);margin:24px 0}#dialog-description{font-size:17px;line-height:1.8;margin:0 0 25px}.dialog-topline{display:flex;align-items:center;justify-content:space-between}.dialog-topline>span{font:12px/1.5 ui-monospace,monospace;color:#575c4c}.paper-dialog-layout{display:block}.paper-detail .work-content>p,.paper-detail{font-size:16px;line-height:1.75}.paper-detail a,.paper-dialog-nav button{font-size:14px}.paper-dialog-nav button,.dialog-topline button,.paper-dialog-top button{min-height:44px;padding:10px}dialog::backdrop,#spatial-panel::backdrop{background:#514b3b55;backdrop-filter:none}
+body:not(.spatial-mode) main,body:not(.spatial-mode) #home,body:not(.spatial-mode) #about{background:transparent}.site-header,footer,.simple-intro,.entrance-trajectory,.home-updates,.home-secondary,body:not(.spatial-mode) #work,body:not(.spatial-mode) #about,body:not(.spatial-mode) #art-room{background:var(--placard)}
+.simple-intro{max-width:1000px;padding:35px;margin:30px auto}.simple-intro img{float:left;margin:0 20px 15px 0;object-fit:cover}.simple-intro h1{font:500 32px/1.3 var(--sans)}.simple-intro p{font-size:16px;line-height:1.8;max-width:850px;margin-top:20px}.entrance-trajectory{max-width:1000px;margin:0 auto;padding:25px 35px}.questions{display:grid;grid-template-columns:1fr 1fr;gap:20px}.questions details{padding:18px;border:1px solid #b6aa90;background:#f8f3e8}.questions summary{cursor:pointer}.questions h3{font:500 19px/1.45 var(--sans)}.questions p{font-size:16px;line-height:1.75;margin-top:20px}.site-header button{font-size:12px;background:transparent;min-height:44px}#return-to-museum{min-height:44px}button,a,summary{touch-action:manipulation}
+body.museum-hall #museum-viewport{overflow-y:auto;touch-action:pan-y;scroll-snap-type:y proximity;overscroll-behavior-y:contain;scroll-padding-top:110px}
+body.museum-hall #museum-world{position:relative;width:100%;height:auto;transform:none!important;user-select:text;will-change:auto}
+body.museum-hall .hall-room{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-content:center;min-height:100svh;padding:110px 30px 70px;position:relative;scroll-snap-align:start;scroll-margin-top:0}
+body.museum-hall .hall-title{display:block;font:12px/1.5 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;justify-self:start;padding:10px 15px;color:#514732;background:#e6d4ae;border:1px solid #b7a17a;box-shadow:1px 3px 0 #826b4022;margin:0 0 6px}
+body.museum-hall .spatial-object{position:relative;left:auto;top:auto;width:100%;max-width:540px;justify-self:center;transform:rotate(clamp(-3deg,var(--r,0deg),3deg))}
+body.museum-hall .spatial-intro{padding:23px}.museum-hall .spatial-intro h1{font-size:28px}.museum-hall .spatial-intro>p,.museum-hall .spatial-affiliation{font-size:16px}.museum-hall .spatial-identity{gap:13px}
+body.museum-hall #hall-ideas{grid-template-columns:1fr 1fr;gap:24px 18px}body.museum-hall #hall-ideas .hall-title{grid-column:1/-1}.museum-hall .idea-frame{min-height:235px;padding:18px 13px;border-width:5px}.museum-hall .idea-frame>strong{font-size:17px}.museum-hall .idea-frame>small{font-size:11px}
+body.museum-hall #hall-papers{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-right:50px;gap:25px}.museum-hall #hall-papers .hall-title{position:absolute;top:110px;left:30px}.museum-hall #hall-papers>.spatial-object{flex:0 0 76%;max-width:320px;scroll-snap-align:center}.museum-hall #hall-papers>.spatial-collection-label{display:none}.museum-hall .paper-plate{min-height:210px}.museum-hall #hall-papers .papers-placard{font-size:16px;min-height:240px}
+.museum-hall .career-timeline ol{display:flex;flex-direction:column;gap:24px;border-left:1px solid #9d8f74;margin-left:7px;padding-left:20px}.museum-hall .career-timeline li{border:0!important;padding:0!important}.museum-hall .career-timeline li:before{left:-25px;top:9px}.museum-hall .career-timeline .career-date{font-size:13px}.museum-hall .career-timeline strong{font-size:18px}.museum-hall .career-timeline span{font-size:15px}.museum-hall .timeline-lab{font-size:13px!important}
+.museum-hall #hall-salon{grid-template-columns:1fr 1fr;gap:40px 25px}.museum-hall #hall-salon .hall-title{grid-column:1/-1}.museum-hall .spatial-books,.museum-hall .spatial-notebook{grid-column:1/-1}.museum-hall .spatial-books{max-width:315px}.museum-hall .spatial-painting{max-width:240px}.museum-hall .cafe-secret{max-width:115px}.museum-hall .cafe-find{left:50%;transform:translateX(-50%);z-index:9}.museum-hall .cafe-secret[open]{z-index:9}.museum-hall .spatial-bottom{display:none}.museum-hall #hall-location{display:block;font:11px/1.4 ui-monospace,monospace;position:absolute;left:20px;bottom:10px;color:#4d5143}.museum-hall .spatial-toolbar{padding:8px 18px 32px;align-items:center}.museum-hall .spatial-toolbar>div{gap:12px}.museum-hall .spatial-wordmark{display:none}.museum-hall #hall-dots{display:flex;flex-direction:column;position:fixed;right:0;top:40%;z-index:3;gap:0;background:#f5efe3d9;border-radius:14px}.museum-hall #hall-dots a{width:24px;min-height:44px;display:grid;place-items:center;color:#746b58;text-decoration:none}.museum-hall #hall-dots a[aria-current]{color:#88442e;font-size:23px}.museum-hall #spatial-index nav{top:44px;width:220px;max-height:75svh;overflow:auto}
+body.museum-hall dialog{position:fixed;inset:auto 0 0!important;margin:0 auto!important;width:100%!important;max-width:760px!important;max-height:88svh!important;border-radius:18px 18px 0 0;padding:24px;overscroll-behavior:contain}.museum-hall #spatial-panel{padding:0}.museum-hall dialog:before{content:'';display:block;width:38px;height:4px;border-radius:4px;background:#b6a68b;margin:0 auto 18px}.museum-hall #spatial-panel:before{margin-top:12px}.museum-hall dialog p{font-size:16px}.museum-hall .questions{grid-template-columns:1fr}.museum-hall .paper-dialog-top{gap:12px}.museum-hall .paper-dialog-top h2{font-size:22px}
+@media(max-width:600px){#living-wall{background-image:url('src/art/painted-wall-phone.webp')}.wall-blue{width:60vw}.wall-coral{width:55vw}.wall-gold{width:60vw;height:60vw}.site-header{flex-wrap:wrap}.site-header nav{flex-wrap:wrap;gap:16px}.simple-intro{padding:25px 22px}.questions{grid-template-columns:1fr}.spatial-contact{gap:0 16px}.spatial-research-links{gap:4px 14px}.museum-hall .spatial-intro h1{font-size:26px}.museum-hall .spatial-contact a,.museum-hall .spatial-research-links a{font-size:14px;min-height:44px}.museum-hall .spatial-notebook{max-width:240px}.museum-hall .spatial-painting img{border-width:4px;padding:4px}}
+@media(prefers-reduced-motion:reduce){.wall-cutout{animation:none!important;transform:none!important}*{scroll-behavior:auto!important}}
+@media print{#living-wall,[data-motion-toggle],#hall-dots{display:none!important}}
+/* paper-first plates: the work is the headline, the venue is the quiet label beneath */
+.paper-plate{align-items:flex-start;text-align:left;justify-content:flex-end;min-height:190px;padding:26px 22px 22px;gap:12px}
+.paper-plate>b{font:400 clamp(25px,2.4vw,34px)/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;color:#2b3a33}
+.paper-plate>span{font:12px/1.45 var(--sans);color:#5b5f4d;text-align:left;max-width:26ch}
+.spatial-paper .paper-plate{min-height:150px;padding:18px 16px 16px}
+.spatial-paper .paper-plate>b{font-size:25px}
+.spatial-paper .paper-card-label strong,.paper-card-label strong{font:11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a4a38}
+.spatial-paper .paper-card-label>span,.paper-card-label>span{font-size:12px;color:#5d5645}
+/* rotating research questions */
+.idea-rotor{background:var(--placard);border:7px ridge #9a805b;padding:26px 28px 22px;box-shadow:5px 9px 18px #43351d22;color:#2f382f;overflow:hidden}
+body.museum-hall #hall-ideas{grid-template-columns:minmax(0,1fr)}
+body.museum-hall .idea-rotor{width:auto;max-width:none}
+body.museum-hall .idea-rotor{transform:none;width:calc(100% - 34px);justify-self:start;padding:22px 20px 18px;border-width:6px}
+/* experience as a strip of film */
+.xp-map{display:grid;gap:12px;color:#2f372f}
+.xp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.xp-head h2{font:500 15px/1.4 var(--sans);margin:0;color:#5c614e}
+.fs-wrap{position:relative;margin:2px -4px;transform:rotate(-1deg)}
+.fs-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px 14px;background:#1d1914;border-radius:3px;box-shadow:0 10px 24px #2a1f1050,inset 0 0 0 1px #ffffff10;scrollbar-width:none;position:relative;cursor:grab;-webkit-overflow-scrolling:touch}
+.fs-strip::-webkit-scrollbar{display:none}
+.fs-strip.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.fs-wrap::before,.fs-wrap::after{content:"";position:absolute;left:0;right:0;height:10px;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,#eee9df 0 11px,transparent 11px 21px) 6px 0/auto 10px no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);opacity:.8}
+.fs-wrap::before{top:10px}.fs-wrap::after{bottom:10px}
+.fs-frame{position:relative;flex:0 0 clamp(150px,31%,232px);height:150px;scroll-snap-align:center;border:0;padding:14px 14px 12px;text-align:left;color:var(--ink-on,#fff8e9);background:var(--c);border-radius:3px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;opacity:.55;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;overflow:hidden}
+.fs-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,#ffffff33,transparent 60%),repeating-linear-gradient(0deg,#0000000a 0 1px,transparent 1px 3px);pointer-events:none}
+.fs-frame:hover,.fs-frame:focus-visible{opacity:.9}
+.fs-frame.is-picked{opacity:1;transform:translateY(-3px) scale(1.03);box-shadow:0 8px 22px #00000066}
+.fs-frame:focus-visible{outline:2px solid #fff8e9;outline-offset:2px}
+.fs-no{font:normal 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;opacity:.8}
+.fs-frame b{position:relative;font:400 clamp(17px,1.9vw,22px)/1.12 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em}
+.fs-tc{position:relative;font:10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;opacity:.9}
+.xp-detail{min-height:104px;border-top:1px solid #b7aa8e66;padding-top:12px;display:grid;gap:4px;animation:xc-in .5s both}
+.xp-detail .xp-when{font:10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a4a38}
+.xp-detail h3{font:400 24px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0}
+.xp-detail p{margin:0;font:13px/1.55 var(--sans);color:#3e4338}
+.xp-detail small{font:12px/1.6 var(--sans);color:#5c604f}
+.xp-detail a{color:#7a4a38;font:12px var(--sans)}
+.xp-detail .xp-open{margin-top:4px}
+.xp-pager{display:flex;gap:8px;margin-top:6px}
+.xp-pager button{font:12px var(--sans);background:transparent;border:1px solid #a9977e;color:#3b3a30;padding:7px 12px;min-height:40px;min-width:44px;border-radius:2px;cursor:pointer}
+.xp-pager button:hover,.xp-pager button:focus-visible{background:#e8dcc0}
+@keyframes xc-in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){._unused{animation:none;transition:none}.xp-detail{animation:none}}
+.entrance-trajectory .xp-map{padding:18px 4%}
+body.museum-hall .spatial-career{width:100%;max-width:none}
+@media(max-width:640px){.xc-field{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:6px 0 10px}.xc-line,.xc-end{display:none}._unused{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:74px;aspect-ratio:1.5;transform:rotate(var(--rot,0deg))}._unused b{font-size:14px}.xc-field{gap:10px 8px}}
+/* livelier wall */
+.wall-cutout{animation-duration:55s}
+.wall-coral{animation-duration:70s}.wall-gold{animation-duration:48s}
+.wall-blue{animation-name:wall-drift,wall-breathe;animation-duration:55s,17s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes wall-breathe{from{scale:1}to{scale:1.12}}
+#living-wall::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle,#3b2d1a38 1.2px,transparent 1.6px) 0 0/26px 26px,radial-gradient(circle,#46684f30 1.4px,transparent 1.8px) 13px 13px/38px 38px;opacity:.5;animation:wall-dust 80s linear infinite;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%)}
+@keyframes wall-dust{to{transform:translate(-52px,-38px)}}
+.motion-paused #living-wall::before{animation-play-state:paused}
+/* evening gallery */
+#living-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#2a2118 0,#120f0c 70%);opacity:0;transition:opacity 1.4s}
+body.evening #living-wall::after{opacity:.86}
+body.evening #living-wall::before{opacity:.25;mix-blend-mode:screen}
+body.evening{--placard:rgba(232,223,204,.95)}
+body.evening .spatial-toolbar,body.evening .site-header{background:rgba(22,19,15,.9);border-color:#ffffff14;color:#e9dfc8}
+body.evening .spatial-toolbar a,body.evening .spatial-toolbar button,body.evening .spatial-toolbar summary,body.evening .spatial-toolbar span,body.evening .site-header a,body.evening .site-header button{color:#e9dfc8}
+body.evening #spatial-index nav{background:#1d1914;color:#e9dfc8}
+body.evening .spatial-bottom,body.evening .spatial-bottom *{color:#cdbf9f}
+body.evening #spatial-minimap{background:#1d1914d9;border-color:#ffffff22}body.evening #minimap-dots{fill:#8a7d62}
+body.evening .spatial-painting span{color:#cdbf9f}
+[data-evening-toggle]{font:inherit;background:none;border:0;cursor:pointer;color:inherit;padding:0}
+.spatial-painting{overflow:visible}
+body.museum-hall .spatial-painting{position:relative}
+.spatial-painting .lamp,.spatial-painting .sheen{display:none}
+.spatial-painting img{transition:filter 1.4s}
+body.museum-hall .spatial-painting{margin-top:22px}
+body.evening #spatial-index summary{color:#e9dfc8}
+body.evening .spatial-controls{background:#1d1914e6;border-color:#ffffff22}
+body.evening .spatial-controls button,body.evening .spatial-controls span{color:#e9dfc8}
+body.evening #spatial-help{background:#1d1914d9}
+
+.paper-plate>b{font-size:clamp(18px,1.7vw,22px);line-height:1.15}
+.paper-plate{min-height:170px;padding:16px 16px 18px}
+.spatial-paper .paper-plate>b{font-size:17px}
+.spatial-paper .paper-plate{min-height:138px;padding:12px 14px 14px}
+.paper-plate>span{font-size:11px}
+.plate-art{display:block;width:54px;height:54px;margin-bottom:auto;overflow:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.spatial-paper:hover .plate-art,.paper-card>summary:hover .plate-art,.spatial-paper:focus-visible .plate-art{transform:rotate(-8deg) scale(1.1)}
+.spatial-paper .plate-art{width:44px;height:44px}
+@media(prefers-reduced-motion:reduce){.plate-art{transition:none}}
+
+/* museum after hours: picture lights */
+body.evening #living-wall::after{opacity:.92}
+body.evening .spatial-painting{--glow:0}
+body.evening .spatial-painting.lit{--glow:1;filter:drop-shadow(0 18px 14px #000000b0) drop-shadow(0 3px 3px #0009)}
+/* the brass lamp */
+body.evening .spatial-painting .lamp{display:block;position:absolute;left:20%;right:20%;top:-26px;height:9px;border-radius:5px 5px 3px 3px;background:linear-gradient(#e7cd86,#8a6d33 60%,#5d4720);box-shadow:0 1px 2px #000a;z-index:3;transition:box-shadow .8s}
+body.evening .spatial-painting .lamp::before{content:"";position:absolute;left:50%;top:-12px;width:3px;height:13px;background:linear-gradient(#8a6d33,#5d4720);transform:translateX(-50%)}
+body.evening .spatial-painting .lamp::after{content:"";position:absolute;left:8%;right:8%;bottom:-2px;height:3px;border-radius:3px;background:#fff3c8;opacity:0;box-shadow:0 0 10px 4px #ffe6a0cc,0 0 26px 10px #ffd27a77;transition:opacity .35s}
+body.evening .spatial-painting.lit .lamp::after{opacity:1;animation:lamp-hum 7s ease-in-out infinite}
+/* the beam, with soft edges and drifting dust */
+body.evening .spatial-painting::before{content:"";position:absolute;left:-26%;right:-26%;top:-18px;height:calc(100% + 28px);background:linear-gradient(#ffe7b5c4 0,#ffe0a066 42%,#ffd79000 96%),radial-gradient(circle,#fff7dccc 0.8px,transparent 1.4px) 0 0/19px 27px,radial-gradient(circle,#fff0c099 0.7px,transparent 1.3px) 9px 13px/31px 41px;background-position:0 0,0 0,0 0;clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);filter:blur(5px);opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:2;transition:opacity 1.4s}
+body.evening .spatial-painting.lit::before{opacity:.8;animation:motes 26s linear infinite}
+/* the pool of light the lamp throws on the wall */
+body.evening .spatial-painting::after{content:"";position:absolute;left:-55%;right:-55%;top:-40%;bottom:-30%;background:radial-gradient(ellipse at 50% 38%,#ffdc9a55 0,#ffcf8a2b 38%,transparent 68%);mix-blend-mode:screen;opacity:0;transition:opacity 1.8s;pointer-events:none;z-index:-1}
+body.evening .spatial-painting.lit::after{opacity:1}
+/* the canvas: dark until lit, then lit from above with falloff, varnish glare and a glint */
+.spatial-painting img{transition:filter 1.6s}
+body.evening .spatial-painting img{filter:brightness(.12) saturate(.5) contrast(1.1)}
+body.evening .spatial-painting.lit img{filter:brightness(.8) saturate(1.05) contrast(1.06)}
+body.evening .spatial-painting .sheen{display:block;position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.6s;mix-blend-mode:normal;background:radial-gradient(ellipse 85% 60% at var(--mx,50%) var(--my,22%),#fff4d03d 0,#fff0c01c 40%,transparent 70%),radial-gradient(ellipse at 50% 10%,transparent 35%,#0000007a 105%),linear-gradient(180deg,#fff2c433 0,transparent 34%)}
+body.evening .spatial-painting .sheen::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 40%,#fff6d84d 49.5%,#fffbe866 50%,#fff6d84d 50.5%,transparent 60%) -140% 0/220% 100% no-repeat;mix-blend-mode:screen;animation:glint 9s ease-in-out infinite}
+body.evening .spatial-painting.lit .sheen{opacity:1}
+@keyframes motes{to{background-position:0 0,0 -54px,-31px -82px}}
+@keyframes glint{0%,60%{background-position:-140% 0}100%{background-position:140% 0}}
+@keyframes lamp-hum{0%,100%{opacity:1}50%{opacity:.86}}
+body.evening .spatial-painting.lit.is-switching::before,body.evening .spatial-painting.lit.is-switching .lamp::after{animation:lamp-strike 1.3s steps(1) 1}
+@keyframes lamp-strike{0%{opacity:0}10%{opacity:.9}20%{opacity:.05}34%{opacity:.85}46%{opacity:.2}62%{opacity:.9}74%{opacity:.5}100%{opacity:1}}
+body.motion-paused .spatial-painting.lit::before,body.motion-paused .spatial-painting .sheen::after,body.motion-paused .spatial-painting.lit .lamp::after{animation:none}
+@media(prefers-reduced-motion:reduce){body.evening .spatial-painting.lit::before,body.evening .spatial-painting .sheen::after,body.evening .spatial-painting.lit .lamp::after{animation:none}.spatial-painting img,body.evening #living-wall::after{transition:none}}
+
+/* 3D research-question carousel */
+.idea-rotor{background:none;border:0;box-shadow:none;padding:0;overflow:visible;display:grid;gap:14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.museum-hall .idea-rotor{width:calc(100% - 34px);gap:12px}
+
+@media(max-width:640px){.fs-frame{flex-basis:64%;height:142px}}
+body.museum-hall .fs-wrap{margin:2px -10px}
+
+/* Experience as a hung exhibition wall: framed canvases of different sizes, no film styling */
+.fs-wrap{transform:none;margin:6px -4px 0}
+.fs-wrap::before,.fs-wrap::after{display:none}
+.fs-strip{background:none;box-shadow:none;border-radius:0;align-items:flex-end;gap:clamp(14px,2.4vw,26px);padding:34px 10px 22px;position:relative}
+.fs-strip::before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:#8a7a5f55;pointer-events:none}
+.fs-frame{height:150px;border:6px solid #b8985a;border-image:none;outline:1px solid #6b5630aa;outline-offset:-1px;border-radius:1px;box-shadow:inset 0 0 0 5px #f1e8d2,3px 8px 16px #3a2b1530;padding:20px 16px 14px;justify-content:flex-end;gap:6px}
+.fs-frame::after{content:"";position:absolute;left:50%;top:-30px;width:1px;height:24px;background:#8a7a5f88;pointer-events:none}
+.fs-frame:nth-child(2){height:178px}.fs-frame:nth-child(3){height:138px}.fs-frame:nth-child(4){height:166px}.fs-frame:nth-child(5){height:146px}.fs-frame:nth-child(6){height:176px}
+.fs-frame.is-picked{transform:translateY(-4px);box-shadow:inset 0 0 0 5px #f1e8d2,4px 14px 24px #3a2b1550;opacity:1}
+.fs-frame .fs-no{position:absolute;top:12px;left:16px}
+.fs-frame:focus-visible{outline:2px solid #2f372f;outline-offset:3px}
+@media(max-width:640px){.fs-frame{flex-basis:62%}}
+
+/* Experience as an abstract line drawing */
+.fs-wrap,.fs-strip{display:none}
+.ln-canvas{width:100%;margin:4px 0 0;overflow:visible}
+.ln-svg{display:block;max-width:100%;overflow:visible}
+.ln-main{fill:none;stroke:#2f372f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ln-ghost{fill:none;stroke-linecap:round;stroke-width:1.1}
+.ln-g1{stroke:#b4543b;opacity:.75}.ln-g2{stroke:#3f5f86;opacity:.6}
+.ln-node{cursor:pointer;outline:none}
+.ln-hit{fill:transparent}
+.ln-ring{fill:#f6f1e4;stroke:#2f372f;stroke-width:1.6;transition:r .35s,fill .3s,stroke .3s}
+.ln-dot{fill:var(--c);transition:r .35s}
+.ln-name{font:400 15px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;fill:#2f372f}
+.ln-year{font:10px ui-monospace,Menlo,monospace;letter-spacing:.09em;fill:#7a6f5b}
+.ln-node:hover .ln-ring,.ln-node:focus-visible .ln-ring{stroke:var(--c);stroke-width:2.4}
+.ln-node:focus-visible .ln-ring{stroke-width:3}
+.ln-node.is-picked .ln-ring{r:16;fill:var(--c);stroke:var(--c)}
+.ln-node.is-picked .ln-dot{fill:#fff8e9;r:5.5}
+.ln-node.is-picked .ln-name{font-weight:600}
+body.evening .ln-main{stroke:#efe4c8}.evening .ln-name{fill:#efe4c8}.evening .ln-year{fill:#b9ab8a}.evening .ln-ring{fill:#2a251d;stroke:#efe4c8}
+.ln-name,.ln-year{paint-order:stroke;stroke:var(--placard,#f6f1e4);stroke-width:6px;stroke-linejoin:round}
+
+/* Research ideas as a landscape */
+.idea-rotor{background:none;border:0;box-shadow:none;padding:0;display:grid;gap:12px;overflow:visible}
+.il-field{--px:0;--py:0;position:relative;height:330px;touch-action:pan-y;overflow:visible}
+.il-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translate(calc(var(--px)*-8px),calc(var(--py)*-6px));transition:transform .5s ease-out}
+.il-contours path{fill:none;stroke:#6f6450;stroke-width:1}
+.il-route{fill:none;stroke:#7a4a38;stroke-width:1.2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.65}
+.il-speck{fill:#7a6f5b;opacity:.35}
+.il-island{position:absolute;left:var(--x);top:var(--y);width:clamp(120px,32%,158px);aspect-ratio:1;transform:translate(-50%,-50%) translate(calc(var(--px)*14px),calc(var(--py)*10px));background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center;transition:transform .5s ease-out;color:#242a24;animation:il-float 9s ease-in-out var(--d) infinite}
+.il-blob{position:absolute;inset:0;background:radial-gradient(circle at 32% 28%,#ffffff88,transparent 55%),var(--t);opacity:.72;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;mix-blend-mode:multiply;animation:il-morph 13s ease-in-out var(--d) infinite;transition:opacity .3s,transform .4s;filter:saturate(.9)}
+.il-label{position:relative;max-width:78%;font:400 clamp(13px,1.35vw,16px)/1.22 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-align:center;text-wrap:balance;color:#1f251f}
+.il-island:hover .il-blob,.il-island:focus-visible .il-blob{opacity:.95;transform:scale(1.08)}
+.il-island.is-open .il-blob{opacity:1;transform:scale(1.14);box-shadow:0 0 0 2px #f6f1e4,0 0 0 3px var(--t)}
+.il-island:focus-visible{outline:2px solid #2f372f;outline-offset:6px;border-radius:50%}
+@keyframes il-float{0%,100%{margin-top:0}50%{margin-top:-9px}}
+@keyframes il-morph{0%,100%{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}33%{border-radius:44% 56% 40% 60%/58% 44% 56% 42%}66%{border-radius:52% 48% 60% 40%/42% 56% 44% 58%}}
+body.motion-paused .il-island,body.motion-paused .il-blob{animation:none}
+@media(prefers-reduced-motion:reduce){.il-island,.il-blob{animation:none}.il-map,.il-island{transition:none}}
+.il-reader{background:var(--placard,#f6f1e4);border:1px solid #cbbfa566;box-shadow:2px 5px 16px #5d493022;padding:16px 20px 14px;color:#2f372f;min-height:84px}
+.il-reader h3{font:400 clamp(20px,2.2vw,25px)/1.22 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0 0 8px}
+.il-reader p{font:14px/1.6 var(--sans);margin:0;color:#3f443a}
+.il-reader .il-hint{font:italic 15px/1.5 "Iowan Old Style",Georgia,serif;color:#5c604f}
+.il-reader.is-new{animation:il-in .4s ease-out}
+@keyframes il-in{from{opacity:0;transform:translateY(6px)}}
+body.museum-hall .idea-rotor{width:calc(100% - 34px)}
+body.museum-hall .il-field{height:390px}
+body.museum-hall .il-island{width:clamp(112px,36%,150px)}
+body.evening .il-contours path{stroke:#d8c9a6}body.evening .il-speck{fill:#d8c9a6}body.evening .il-route{stroke:#e5b79a}
+body.evening .il-label{color:#f4ecd6}body.evening .il-blob{mix-blend-mode:screen;opacity:.6}
+body.museum-hall .idea-rotor{padding:0;border:0;background:none;box-shadow:none}
+.il-field{height:300px}
+.il-reader{height:150px;min-height:0;overflow:auto;box-sizing:border-box}
+body.museum-hall .il-reader{height:auto;min-height:150px}
+
+/* v2 landscape: small islands, labels below, hover ripples */
+.il-island{width:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:9px;animation:il-float 9s ease-in-out var(--d) infinite}
+.il-wrap{position:relative;display:block;width:74px;height:74px}
+.il-blob{inset:0;opacity:.8}
+.il-label{max-width:148px;font:400 clamp(13px,1.2vw,15px)/1.25 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.il-halo{position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--t);opacity:0;pointer-events:none}
+.il-mote{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--t);opacity:0;pointer-events:none}
+.il-island:hover .il-blob,.il-island:focus-visible .il-blob,.il-island.is-hot .il-blob{opacity:1;transform:scale(1.2);animation-duration:3s}
+.il-island:hover .il-halo,.il-island:focus-visible .il-halo{animation:il-ripple 1.8s ease-out infinite}
+.il-island:hover .il-halo2,.il-island:focus-visible .il-halo2{animation-delay:.9s}
+.il-island:hover .il-mote,.il-island:focus-visible .il-mote{opacity:1;animation:il-orbit 3.4s linear infinite}
+.il-island:hover .il-mote2,.il-island:focus-visible .il-mote2{animation-duration:4.6s;animation-direction:reverse;width:5px;height:5px}
+.il-island:hover .il-mote3,.il-island:focus-visible .il-mote3{animation-duration:5.8s;width:4px;height:4px}
+.il-island:hover .il-label,.il-island:focus-visible .il-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@keyframes il-ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes il-orbit{from{transform:rotate(0) translateX(50px)}to{transform:rotate(360deg) translateX(50px)}}
+.il-contours g path{transition:stroke .3s,opacity .3s}
+.il-contours g.hot path{stroke:var(--t);stroke-width:1.5;animation:il-breathe 1.8s ease-in-out infinite;animation-delay:calc(var(--k)*-.18s);transform-box:fill-box;transform-origin:center}
+@keyframes il-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+body.motion-paused .il-halo,body.motion-paused .il-mote,body.motion-paused .il-contours g.hot path{animation:none!important}
+@media(prefers-reduced-motion:reduce){.il-halo,.il-mote,.il-contours g.hot path{animation:none!important}}
+.il-reader.is-empty{background:none;border-color:transparent;box-shadow:none}
+body.museum-hall .il-wrap{width:66px;height:66px}
+body.museum-hall .il-label{max-width:128px;font-size:13px}
+.il-field{height:270px}
+.il-reader{height:140px}
+
+/* Phones and touch screens use the same draggable museum, with arrows and a tappable map */
+#spatial-arrows{position:absolute;inset:0;z-index:3;pointer-events:none}
+#spatial-arrows[hidden]{display:none}
+.spatial-arrow{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:9px 13px;background:#f6f1e4ee;border:1px solid #b9a98a;border-radius:99px;color:#2f372f;font:12px var(--sans);box-shadow:0 3px 12px #3a2b1530;max-width:46vw;white-space:nowrap}
+.spatial-arrow[hidden]{display:none}
+.spatial-arrow i{font:normal 16px/1 var(--sans);color:#7a4a38;animation:arrow-nudge 1.6s ease-in-out infinite}
+.arrow-up{top:70px;left:50%;transform:translateX(-50%)}
+.arrow-down{bottom:132px;left:50%;transform:translateX(-50%)}
+.arrow-left{left:10px;top:50%;transform:translateY(-50%)}
+.arrow-right{right:10px;top:50%;transform:translateY(-50%)}
+.arrow-up i{--n:0,-3px}.arrow-down i{--n:0,3px}.arrow-left i{--n:-3px,0}.arrow-right i{--n:3px,0}
+@keyframes arrow-nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--n))}}
+body.motion-paused .spatial-arrow i{animation:none}
+@media(prefers-reduced-motion:reduce){.spatial-arrow i{animation:none}}
+#spatial-coach{position:absolute;z-index:6;left:50%;bottom:150px;transform:translateX(-50%);width:min(84vw,320px);background:#2f372ff2;color:#f4efe3;padding:16px 18px;border-radius:6px;box-shadow:0 10px 30px #00000050;text-align:center}
+#spatial-coach[hidden]{display:none}
+#spatial-coach p{margin:0 0 12px;font:15px/1.5 "Iowan Old Style",Georgia,serif}
+#spatial-coach button{background:#f4efe3;color:#2f372f;border:0;padding:8px 18px;border-radius:99px;font:12px var(--sans)}
+body.museum-touch .spatial-intro{--w:320px!important;padding:16px!important}
+body.museum-touch .spatial-intro h1{font-size:22px}
+body.museum-touch .spatial-intro>p{font-size:13.5px;line-height:1.55;margin-bottom:10px}
+body.museum-touch .spatial-intro .spatial-affiliation{font-size:12px;line-height:1.6}
+body.museum-touch .spatial-intro .spatial-research-links{display:none}
+body.museum-touch #hall-location,body.museum-touch #spatial-index{display:none}
+body.museum-touch #spatial-minimap{width:118px;height:90px;border-color:#9d8f74}
+body.museum-touch #spatial-help{position:absolute;bottom:108px;left:0;max-width:210px;font-size:11px;line-height:1.45;color:#5c604f}
+body.museum-touch .spatial-controls #spatial-cursor{display:none}
+body.museum-touch .spatial-bottom{bottom:12px}
+body.museum-touch #museum-viewport{touch-action:none}
+body.museum-touch.evening .spatial-arrow{background:#2a251df0;border-color:#8a7a5f;color:#efe4c8}
+body.museum-touch.evening #spatial-help{color:#cdbf9f;background:none}
+.arrow-left,.arrow-right{top:73%;transform:none;padding:7px 11px;font-size:11.5px}
+.arrow-down{bottom:158px}
+.idea-rotor{display:block}
+.il-reader{position:absolute;left:0;right:0;bottom:0;height:auto;max-height:170px;z-index:5;box-shadow:0 8px 28px #3a2b1540}
+.il-reader.is-empty{display:none}
+
+/* Conference labels in italic serif */
+.paper-card-label strong,.spatial-paper .paper-card-label strong,.paper-card-label>span{font-family:"Times New Roman",Times,"Iowan Old Style",Georgia,serif!important;font-style:italic!important;text-transform:none!important;letter-spacing:.01em!important}
+.paper-card-label strong{font-size:15px!important;font-weight:400!important}
+.paper-card-label>span{font-size:13px!important}
+
+/* Experience card is paper in every mode, so its text stays dark after hours */
+body.evening .ln-main,body.evening .ln-canvas .ln-main{stroke:#2f372f}
+body.evening .ln-name,body.evening .xp-map .ln-name{fill:#1f251f!important}
+body.evening .ln-year,body.evening .xp-map .ln-year{fill:#5c5238!important}
+body.evening .ln-name,body.evening .ln-year{stroke:#f6f1e4!important}
+body.evening .ln-ring{fill:#f6f1e4!important;stroke:#2f372f!important}
+body.evening .ln-node.is-picked .ln-ring{fill:var(--c)!important;stroke:var(--c)!important}
+body.evening .xp-map,body.evening .xp-map .xp-head h2,body.evening .xp-detail,body.evening .xp-detail p,body.evening .xp-detail small,body.evening .xp-detail h3,body.evening .xp-detail a{color:#2f372f}
+body.evening .xp-when{color:#7a4a38}
+body.evening .xp-pager button{color:#2f372f;border-color:#a9977e}
+
+/* Calmer pointers: quiet text with a thin arrow, no pills */
+.spatial-arrow{background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:8px 6px!important;gap:6px;font:11px/1 ui-monospace,Menlo,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:#4a4f40!important;opacity:.62;transition:opacity .4s;text-shadow:0 0 8px #f6f1e4,0 0 14px #f6f1e4}
+.spatial-arrow:hover,.spatial-arrow:focus-visible{opacity:1}
+.spatial-arrow i{font:200 17px/1 var(--sans)!important;color:inherit!important;animation:arrow-nudge 4.2s ease-in-out infinite!important}
+.arrow-up{top:66px}
+.arrow-down{bottom:150px}
+.arrow-left,.arrow-right{top:50%;padding:8px 4px!important}
+.arrow-left{left:6px}.arrow-right{right:6px}
+body.museum-touch.evening .spatial-arrow{color:#e8dcc0!important;text-shadow:0 0 8px #14110d,0 0 14px #14110d}
+body.museum-touch #spatial-minimap{width:92px;height:70px;opacity:.85;border-radius:3px}
+body.museum-touch .spatial-controls{background:none;border:0;padding:0}
+body.museum-touch .spatial-controls button{background:#f6f1e4b8;border-radius:50%;width:34px;min-height:34px;padding:0;color:#5c604f;margin-left:6px;font-size:14px}
+body.museum-touch #spatial-help{font:italic 12px/1.5 "Iowan Old Style",Georgia,serif;bottom:90px}
+#spatial-coach{background:#f6f1e4f2;color:#2f372f;border:1px solid #cbbfa5;box-shadow:0 8px 30px #3a2b1522;border-radius:3px;padding:18px 20px}
+#spatial-coach p{font:italic 16px/1.55 "Iowan Old Style",Georgia,serif;color:#3b3f35}
+#spatial-coach button{background:none;color:#7a4a38;border:0;border-bottom:1px solid #7a4a38;border-radius:0;padding:2px 0;font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+body.museum-touch.evening #spatial-coach{background:#2a251df5;border-color:#6f6450}
+body.museum-touch.evening #spatial-coach p{color:#efe4c8}body.museum-touch.evening #spatial-coach button{color:#e5b79a;border-color:#e5b79a}
+body.museum-touch .spatial-toolbar button{font-size:11px}
+.arrow-left,.arrow-right{top:69%}
+
+/* News: a small newspaper line drawing */
+.note-news{--w:200px!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:16px 18px 14px!important;text-align:center}
+.note-news .news-doodle{width:76px;height:auto;color:#4a382c}
+.note-news strong{font:italic 400 22px/1.1 "Times New Roman",Times,"Iowan Old Style",serif!important;letter-spacing:.01em;margin:0}
+.note-news:hover .news-doodle{transform:rotate(-2deg)}
+.news-doodle{transition:transform .4s}
+
+/* Museum map: a gallery floor plan */
+#spatial-index>summary{font-style:italic}
+#spatial-index .plan-panel{position:absolute;right:0;top:30px;width:min(88vw,360px);background:#f7f2e7;border:1px solid #ccbfaa;padding:14px 14px 12px;box-shadow:4px 10px 30px #493d2830;z-index:8;color:#2f372f}
+.plan-svg{display:block;width:100%;height:auto;cursor:crosshair}
+.plan-wall{fill:#fbf8ef;stroke:#6f6450;stroke-width:1.6}
+.plan-room .r{fill:#efe6cf;stroke:#8a7a5f;stroke-width:.9;transition:fill .25s}
+.plan-room{cursor:pointer;outline:none}
+.plan-room:hover .r,.plan-room:focus-visible .r{fill:#e3cfa3}
+.plan-room:focus-visible .r{stroke:#2f372f;stroke-width:1.6}
+.plan-obj{fill:#fbf8ef;stroke:#a89a7c;stroke-width:.7;pointer-events:none}
+.plan-label{font:italic 400 17px "Times New Roman",Times,serif;fill:#3b3f35;pointer-events:none;paint-order:stroke;stroke:#efe6cf;stroke-width:4px}
+.plan-window{fill:#b4543b1c;stroke:#b4543b;stroke-width:1.4;stroke-dasharray:6 4;pointer-events:none}
+.plan-hint{margin:10px 0 0;font:italic 13px "Iowan Old Style",Georgia,serif;color:#6a6350}
+#spatial-index .plan-panel nav{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 16px;width:auto;border:0;box-shadow:none;background:none;padding:8px 0 0}
+#spatial-index .plan-panel nav a{padding:4px 0;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+#spatial-index .plan-panel nav a:hover{background:none}
+body.evening #spatial-index .plan-panel{background:#1d1914;border-color:#5c5238;color:#e9dfc8}
+body.evening .plan-hint{color:#cdbf9f}
+body.evening #spatial-index .plan-panel nav a{color:#e9dfc8}
+body.museum-touch #spatial-index{display:block}
+body.museum-touch #hall-location{display:none}
+.plan-label{font-size:13px;stroke-width:3px}
+.plan-dot{fill:#a89a7c;opacity:.7}
+.note-news{--w:220px!important}
+.note-news strong{font-size:20px}
+.spatial-ticket{--w:220px!important;padding:16px 18px!important}
+.plan-wall{fill:#fbf8ef;stroke:#b9a98a;stroke-width:1}
+.plan-room .r{fill:#efe6cf;stroke:#9d8f74;stroke-width:.8}
+.plan-room:hover .r,.plan-room:focus-visible .r{fill:#e0c995}
+.plan-label{font:500 11.5px var(--sans,system-ui);fill:#2f372f;stroke:none;paint-order:normal;letter-spacing:.01em}
+.plan-window{fill:none;stroke:#b4543b;stroke-width:1.2;stroke-dasharray:none;opacity:.7}
+.plan-hint{font:13px var(--sans,system-ui);font-style:normal;color:#6a6350}
